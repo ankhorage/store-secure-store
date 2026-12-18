@@ -1,0 +1,12 @@
+graph TD
+  package__ankhorage_store_secure_store["@ankhorage/store-secure-store"]
+  entrypoint_src_index_ts["src/index.ts"]
+  package__ankhorage_store_secure_store --> entrypoint_src_index_ts
+  module_src_features_secure_storage_adapters_createSecureStore_test_ts["src/features/secure-storage/adapters/createSecureStore.test.ts"]
+  package__ankhorage_store_secure_store -.-> module_src_features_secure_storage_adapters_createSecureStore_test_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts["src/features/secure-storage/adapters/createSecureStore.ts"]
+  package__ankhorage_store_secure_store -.-> module_src_features_secure_storage_adapters_createSecureStore_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --> module_src_types_secureStore_ts
+  module_src_index_ts["src/index.ts"]
+  module_src_types_secureStore_ts["src/types/secureStore.ts"]
+  package__ankhorage_store_secure_store -.-> module_src_types_secureStore_ts

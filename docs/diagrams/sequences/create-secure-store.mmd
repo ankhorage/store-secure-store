@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_assertIdentity as assertIdentity
+  participant participant_canAuthenticate as canAuthenticate
+  participant participant_createSecureStore as createSecureStore
+  participant_createSecureStore->>participant_assertIdentity: assertIdentity()
+  participant_assertIdentity-->>participant_createSecureStore: return
+  participant_createSecureStore->>participant_canAuthenticate: canAuthenticate()
+  participant_canAuthenticate-->>participant_createSecureStore: return

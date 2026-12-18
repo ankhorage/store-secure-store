@@ -1,0 +1,471 @@
+{
+  "packageName": "@ankhorage/store-secure-store",
+  "packageId": "@ankhorage/store-secure-store",
+  "description": "Expo SecureStore adapter for the Ankhorage protected local store port.",
+  "purpose": "Provide the native protected local persistence adapter for small sensitive values on top of the provider-neutral protected-store port.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.1.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/store-secure-store",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/features/secure-storage/adapters/createSecureStore.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/features/secure-storage/adapters/createSecureStore.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/secureStore.ts"
+      ],
+      "exports": [
+        "createSecureStore"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "createSecureStore",
+        "SecureStoreAdapterOptions"
+      ]
+    },
+    {
+      "path": "src/types/secureStore.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SecureStoreAdapterOptions"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "createSecureStore",
+      "title": null,
+      "description": "Create the native protected store that persists small sensitive values in Expo SecureStore.\n\nEvery entry is scoped to the explicit app, account and namespace, and is kept out of\ndevice-to-device backup migration. With `authentication: 'required'` the store passes\n`requireAuthentication` to Expo SecureStore (SDK 58), whose semantics are platform specific. On\nAndroid every read, write and update is authenticated. On iOS the device authenticates only when\nan existing entry is read or updated: the first write of a new entry is not authenticated. A key\ninvalidated by the platform, for example after a biometric change, reads as missing because\nSecureStore does not distinguish it. Where the device cannot authenticate the store declares\n`unsupported` and refuses reads and writes as `unavailable` instead of downgrading.\n\nRemoval never prompts for authentication. It still reaches the entry in the identical protected\nkeychain service when the device can no longer authenticate, for example at logout or account\nswitch after biometrics were disabled, and it does not weaken any protection parameter. Native\nfailures are normalized without values or native details, and platform value-size limits surface\nas `write_failed`. Web has no SecureStore equivalent and reports `unavailable`.\n\nThe consuming app owns the Expo config plugin and native configuration, including the Face ID\nusage description. This adapter provides neither an app lock nor biometric prompt orchestration.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SecureStoreAdapterOptions"
+      ],
+      "signatures": [
+        {
+          "label": "(options: SecureStoreAdapterOptions) => ProtectedStorePort",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "SecureStoreAdapterOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ProtectedStorePort",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SecureStoreAdapterOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/secureStore.ts",
+      "sourceLocation": {
+        "filePath": "src/types/secureStore.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "appId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "authentication",
+          "kind": "property",
+          "type": "\"not-required\" | \"required\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "authenticationPrompt",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "namespace",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "scoped",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.test.ts",
+        "line": 16,
+        "column": 7
+      }
+    },
+    {
+      "name": "guard",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.test.ts",
+        "line": 19,
+        "column": 7
+      }
+    },
+    {
+      "name": "createSecureStore",
+      "description": "Create the native protected store that persists small sensitive values in Expo SecureStore.\n\nEvery entry is scoped to the explicit app, account and namespace, and is kept out of\ndevice-to-device backup migration. With `authentication: 'required'` the store passes\n`requireAuthentication` to Expo SecureStore (SDK 58), whose semantics are platform specific. On\nAndroid every read, write and update is authenticated. On iOS the device authenticates only when\nan existing entry is read or updated: the first write of a new entry is not authenticated. A key\ninvalidated by the platform, for example after a biometric change, reads as missing because\nSecureStore does not distinguish it. Where the device cannot authenticate the store declares\n`unsupported` and refuses reads and writes as `unavailable` instead of downgrading.\n\nRemoval never prompts for authentication. It still reaches the entry in the identical protected\nkeychain service when the device can no longer authenticate, for example at logout or account\nswitch after biometrics were disabled, and it does not weaken any protection parameter. Native\nfailures are normalized without values or native details, and platform value-size limits surface\nas `write_failed`. Web has no SecureStore equivalent and reports `unavailable`.\n\nThe consuming app owns the Expo config plugin and native configuration, including the Face ID\nusage description. This adapter provides neither an app lock nor biometric prompt orchestration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "run",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "line": 51,
+        "column": 9
+      }
+    },
+    {
+      "name": "assertIdentity",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "canAuthenticate",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "name": "describeFailure",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "encodeComponent",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "line": 129,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createSecureStore",
+      "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts",
+      "symbolName": "createSecureStore",
+      "description": "Create the native protected store that persists small sensitive values in Expo SecureStore.\n\nEvery entry is scoped to the explicit app, account and namespace, and is kept out of\ndevice-to-device backup migration. With `authentication: 'required'` the store passes\n`requireAuthentication` to Expo SecureStore (SDK 58), whose semantics are platform specific. On\nAndroid every read, write and update is authenticated. On iOS the device authenticates only when\nan existing entry is read or updated: the first write of a new entry is not authenticated. A key\ninvalidated by the platform, for example after a biometric change, reads as missing because\nSecureStore does not distinguish it. Where the device cannot authenticate the store declares\n`unsupported` and refuses reads and writes as `unavailable` instead of downgrading.\n\nRemoval never prompts for authentication. It still reaches the entry in the identical protected\nkeychain service when the device can no longer authenticate, for example at logout or account\nswitch after biometrics were disabled, and it does not weaken any protection parameter. Native\nfailures are normalized without values or native details, and platform value-size limits surface\nas `write_failed`. Web has no SecureStore equivalent and reports `unavailable`.\n\nThe consuming app owns the Expo config plugin and native configuration, including the Face ID\nusage description. This adapter provides neither an app lock nor biometric prompt orchestration.",
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/secureStore.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "toPath": "src/types/secureStore.ts",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "deleteItemAsync",
+        "toSymbol": "guard",
+        "callExpression": "guard",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "deleteItemAsync",
+        "toSymbol": "scoped",
+        "callExpression": "scoped",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "getItemAsync",
+        "toSymbol": "guard",
+        "callExpression": "guard",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "getItemAsync",
+        "toSymbol": "scoped",
+        "callExpression": "scoped",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "setItemAsync",
+        "toSymbol": "guard",
+        "callExpression": "guard",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "setItemAsync",
+        "toSymbol": "scoped",
+        "callExpression": "scoped",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/secure-storage/adapters/createSecureStore.test.ts",
+        "toSymbol": "beforeEach",
+        "callExpression": "beforeEach",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/secure-storage/adapters/createSecureStore.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/secure-storage/adapters/createSecureStore.test.ts",
+        "toSymbol": "createSecureStore",
+        "callExpression": "createSecureStore",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/secure-storage/adapters/createSecureStore.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
+        "fromSymbol": "createSecureStore",
+        "toSymbol": "assertIdentity",
+        "callExpression": "assertIdentity",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "createSecureStore",
+        "toSymbol": "canAuthenticate",
+        "callExpression": "canAuthenticate",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "action",
+        "callExpression": "action",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "encodeComponent",
+        "callExpression": "encodeComponent",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "describeFailure",
+        "callExpression": "describeFailure",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "read",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "remove",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "write",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createSecureStore",
+        "toType": "ProtectedStorePort",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromSymbol": "createSecureStore",
+        "toType": "SecureStoreAdapterOptions",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}

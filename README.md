@@ -3,7 +3,7 @@
 
 # @ankhorage/store-secure-store
 
-![license: MIT](./docs/badges/license.svg) ![npm: v0.0.0](./docs/badges/npm.svg) ![runtime: bun](./docs/badges/runtime.svg) ![typescript: strict](./docs/badges/typescript.svg) ![eslint: configured](./docs/badges/eslint.svg) ![prettier: configured](./docs/badges/prettier.svg) ![build: checked](./docs/badges/build.svg) ![tests: configured](./docs/badges/tests.svg) ![paradox: canonical](./docs/badges/docs.svg)
+![license: MIT](./docs/badges/license.svg) ![npm: v0.1.0](./docs/badges/npm.svg) ![runtime: bun](./docs/badges/runtime.svg) ![typescript: strict](./docs/badges/typescript.svg) ![eslint: configured](./docs/badges/eslint.svg) ![prettier: configured](./docs/badges/prettier.svg) ![build: checked](./docs/badges/build.svg) ![tests: configured](./docs/badges/tests.svg) ![paradox: canonical](./docs/badges/docs.svg)
 
 Expo SecureStore adapter for the Ankhorage protected local store port.
 
