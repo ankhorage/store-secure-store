@@ -1,0 +1,64 @@
+{
+  "name": "@ankhorage/store-secure-store",
+  "version": "0.0.0",
+  "description": "Native protected local persistence adapter for Ankhorage applications backed by Expo SecureStore.",
+  "keywords": [
+    "ankhorage",
+    "expo",
+    "protected-storage",
+    "secure-store"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/store-secure-store",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/store-secure-store.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/store-secure-store/issues"
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
+    "docs": "paradox",
+    "doctor": "bunx @ankhorage/doctor@0.15.29 validate . --enforce-repository-metadata",
+    "status": "ankhorage-repository package status",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@ankhorage/store": "^0.2.0",
+    "expo-secure-store": "~58.0.4"
+  },
+  "devDependencies": {
+    "@ankhorage/devtools": "^3.4.5",
+    "@ankhorage/paradox": "^0.7.8",
+    "@ankhorage/store": "^0.2.0",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.12",
+    "expo-secure-store": "~58.0.4",
+    "typescript": "~6.0.3"
+  }
+}

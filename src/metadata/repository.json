@@ -1,0 +1,7 @@
+{
+  "kind": "library",
+  "purpose": "Provide the native protected local persistence adapter for small sensitive values on top of the provider-neutral protected-store port.",
+  "schemaVersion": 1,
+  "summary": "Expo SecureStore adapter for the Ankhorage protected local store port.",
+  "title": "@ankhorage/store-secure-store"
+}
