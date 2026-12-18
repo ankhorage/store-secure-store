@@ -16,6 +16,8 @@
       "peerDependencies": {
         "@ankhorage/store": "^0.2.0",
         "expo-secure-store": "~58.0.4",
+        "react": "19.3.0 || 19.3",
+        "react-native": "0.88.x",
       },
     },
   },
