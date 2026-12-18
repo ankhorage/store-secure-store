@@ -24,8 +24,9 @@
   },
   "exports": {
     ".": {
-      "default": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "files": [
@@ -50,7 +51,9 @@
   },
   "peerDependencies": {
     "@ankhorage/store": "^0.2.0",
-    "expo-secure-store": "~58.0.4"
+    "expo-secure-store": "~58.0.4",
+    "react": "19.3.0 || 19.3",
+    "react-native": "0.88.x"
   },
   "devDependencies": {
     "@ankhorage/devtools": "^3.4.5",
