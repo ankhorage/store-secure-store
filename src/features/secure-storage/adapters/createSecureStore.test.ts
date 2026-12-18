@@ -120,6 +120,44 @@ test('refuses authenticated storage without device support instead of downgradin
   expect(state.calls).toHaveLength(0);
 });
 
+test('removes from the identical protected service when authentication became unsupported', async () => {
+  const options = { ...base, authentication: 'required' } as const;
+  await createSecureStore(options).write('token', 'secret');
+  state.calls.length = 0;
+  state.biometrics = false;
+  const store = createSecureStore(options);
+
+  expect(store.protection.authentication).toBe('unsupported');
+  expect(await store.read('token')).toMatchObject({ error: { code: 'unavailable' }, ok: false });
+  expect(await store.remove('token')).toEqual({ data: undefined, ok: true });
+  expect(state.items.size).toBe(0);
+  expect(state.calls).toHaveLength(1);
+  expect(state.calls[0]?.options).toMatchObject({
+    keychainAccessible: 6,
+    keychainService: 'ankhorage.v1.auth.app-1.account-1.session',
+    requireAuthentication: true,
+  });
+});
+
+test('normalizes native removal failures when authentication is unsupported', async () => {
+  state.biometrics = false;
+  state.failure = new Error('native secret detail');
+  const result = await createSecureStore({ ...base, authentication: 'required' }).remove('token');
+
+  expect(result).toMatchObject({ error: { code: 'remove_failed' }, ok: false });
+  expect(JSON.stringify(result)).not.toContain('native secret detail');
+});
+
+test('keeps removal unavailable on platforms without SecureStore', async () => {
+  state.available = false;
+  state.biometrics = false;
+
+  expect(
+    await createSecureStore({ ...base, authentication: 'required' }).remove('token'),
+  ).toMatchObject({ error: { code: 'unavailable' }, ok: false });
+  expect(state.calls).toHaveLength(0);
+});
+
 test('reports unavailable platforms without touching the native store', async () => {
   state.available = false;
 
