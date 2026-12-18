@@ -241,6 +241,7 @@ Read-only reviews report findings without creating commits.
 Run only the applicable validation established above:
 
 - `bun run build`
+- `bun run typecheck`
 - `bun run devtools:lint:check`
 - `bun run devtools:knip:check`
 - Relevant unit tests

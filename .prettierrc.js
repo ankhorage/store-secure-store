@@ -1,7 +1,7 @@
-const sharedConfig = require('@ankhorage/devtools/prettier');
-const localConfig = require('./prettier.local.config.js');
+import sharedConfig from '@ankhorage/devtools/prettier';
+import localConfig from './prettier.local.config.js';
 
-module.exports = {
+export default {
   ...sharedConfig,
   ...localConfig,
   overrides: [...(sharedConfig.overrides ?? []), ...(localConfig.overrides ?? [])],
