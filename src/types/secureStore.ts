@@ -14,3 +14,11 @@ export interface SecureStoreAdapterOptions {
   /** The message shown by the platform while authentication is requested. */
   readonly authenticationPrompt?: string;
 }
+
+/** Explicit app and namespace scope of credential-free protected metadata. */
+export interface AppSecureStoreAdapterOptions {
+  /** Identifies the owning application; entries of other applications are never addressed. */
+  readonly appId: string;
+  /** Names the app metadata namespace, for example the opted-in account selector. */
+  readonly namespace: string;
+}

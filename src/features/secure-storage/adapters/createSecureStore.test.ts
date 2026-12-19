@@ -43,7 +43,7 @@ void mock.module('expo-secure-store', () => ({
   },
 }));
 
-const { createSecureStore } = await import('./createSecureStore.js');
+const { createAppSecureStore, createSecureStore } = await import('../../../index.js');
 
 const base = {
   accountId: 'account-1',
@@ -81,6 +81,39 @@ test('isolates apps, accounts and namespaces', async () => {
   ]) {
     expect(await createSecureStore(other).read('token')).toEqual({ data: undefined, ok: true });
   }
+});
+
+test('isolates app metadata from every account namespace and other apps', async () => {
+  const appStore = createAppSecureStore({ appId: 'app-1', namespace: 'account-selector' });
+  const accountStore = createSecureStore({
+    ...base,
+    accountId: 'app',
+    namespace: 'account-selector',
+  });
+
+  expect(appStore.protection).toEqual({
+    atRest: 'platform-protected',
+    authentication: 'not-required',
+  });
+  await appStore.write('selected', 'account-1');
+  await accountStore.write('selected', 'credential');
+
+  expect(
+    await createAppSecureStore({ appId: 'app-2', namespace: 'account-selector' }).read('selected'),
+  ).toEqual({
+    data: undefined,
+    ok: true,
+  });
+  expect(await appStore.read('selected')).toEqual({ data: 'account-1', ok: true });
+  expect(await accountStore.read('selected')).toEqual({ data: 'credential', ok: true });
+  expect(state.calls[0]?.options).toMatchObject({
+    keychainService: 'ankhorage.v1.app.app-1.account-selector',
+    requireAuthentication: false,
+  });
+  expect(state.calls[1]?.options).toMatchObject({
+    keychainService: 'ankhorage.v1.open.app-1.app.account-selector',
+    requireAuthentication: false,
+  });
 });
 
 test('encodes components injectively into SecureStore-valid keys', async () => {
@@ -185,5 +218,8 @@ test('normalizes native failures and cancellation without leaking details', asyn
 
 test('rejects empty scope components and empty keys', async () => {
   expect(() => createSecureStore({ ...base, appId: '' })).toThrow(TypeError);
+  expect(() => createAppSecureStore({ appId: '', namespace: 'account-selector' })).toThrow(
+    TypeError,
+  );
   expect(await createSecureStore(base).read('')).toMatchObject({ ok: false });
 });
