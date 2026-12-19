@@ -128,6 +128,16 @@
               </button>
             </li>
             <li>
+    <button class="nav-button" type="button" data-target="src/features/secure-storage/adapters/createAppSecureStore.ts">
+      src/features/secure-storage/adapters/createAppSecureStore.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/secure-storage/adapters/createProtectedSecureStore.ts">
+      src/features/secure-storage/adapters/createProtectedSecureStore.ts
+      <small>5 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/secure-storage/adapters/createSecureStore.test.ts">
       src/features/secure-storage/adapters/createSecureStore.test.ts
       <small>2 functions</small>
@@ -135,7 +145,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/secure-storage/adapters/createSecureStore.ts">
       src/features/secure-storage/adapters/createSecureStore.ts
-      <small>7 functions</small>
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/secure-storage/utils/encodeSecureStoreComponent.ts">
+      src/features/secure-storage/utils/encodeSecureStoreComponent.ts
+      <small>1 function</small>
     </button>
   </li>
           </ul>
@@ -147,9 +162,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>2</strong><span class="muted">public exports</span></div>
+        <div><strong>4</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>4</strong><span class="muted">modules</span></div>
+        <div><strong>7</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -162,37 +177,86 @@
     <section class="panel"><h2>Policy</h2><p>No documentation findings.</p></section>
     <section class="panel">
       <h2>Modules</h2>
-      <article class="item" data-search="src/features/secure-storage/adapters/createSecureStore.test.ts">
+      <article class="item" data-search="src/features/secure-storage/adapters/createAppSecureStore.ts src/features/secure-storage/adapters/createProtectedSecureStore.ts src/features/secure-storage/utils/encodeSecureStoreComponent.ts src/types/secureStore.ts createAppSecureStore">
+    <h3>src/features/secure-storage/adapters/createAppSecureStore.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/secure-storage/adapters/createProtectedSecureStore.ts</code>, <code>src/features/secure-storage/utils/encodeSecureStoreComponent.ts</code>, <code>src/types/secureStore.ts</code></p>
+    <p><strong>Exports:</strong> <code>createAppSecureStore</code></p>
+  </article><article class="item" data-search="src/features/secure-storage/adapters/createProtectedSecureStore.ts src/features/secure-storage/utils/encodeSecureStoreComponent.ts createProtectedSecureStore">
+    <h3>src/features/secure-storage/adapters/createProtectedSecureStore.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/secure-storage/utils/encodeSecureStoreComponent.ts</code></p>
+    <p><strong>Exports:</strong> <code>createProtectedSecureStore</code></p>
+  </article><article class="item" data-search="src/features/secure-storage/adapters/createSecureStore.test.ts">
     <h3>src/features/secure-storage/adapters/createSecureStore.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/features/secure-storage/adapters/createSecureStore.ts src/types/secureStore.ts createSecureStore">
+  </article><article class="item" data-search="src/features/secure-storage/adapters/createSecureStore.ts src/features/secure-storage/adapters/createProtectedSecureStore.ts src/features/secure-storage/utils/encodeSecureStoreComponent.ts src/types/secureStore.ts createSecureStore">
     <h3>src/features/secure-storage/adapters/createSecureStore.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/secureStore.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/secure-storage/adapters/createProtectedSecureStore.ts</code>, <code>src/features/secure-storage/utils/encodeSecureStoreComponent.ts</code>, <code>src/types/secureStore.ts</code></p>
     <p><strong>Exports:</strong> <code>createSecureStore</code></p>
-  </article><article class="item" data-search="src/index.ts createSecureStore SecureStoreAdapterOptions">
+  </article><article class="item" data-search="src/features/secure-storage/utils/encodeSecureStoreComponent.ts encodeSecureStoreComponent">
+    <h3>src/features/secure-storage/utils/encodeSecureStoreComponent.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>encodeSecureStoreComponent</code></p>
+  </article><article class="item" data-search="src/index.ts AppSecureStoreAdapterOptions createAppSecureStore createSecureStore SecureStoreAdapterOptions">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>createSecureStore</code>, <code>SecureStoreAdapterOptions</code></p>
-  </article><article class="item" data-search="src/types/secureStore.ts SecureStoreAdapterOptions">
+    <p><strong>Exports:</strong> <code>AppSecureStoreAdapterOptions</code>, <code>createAppSecureStore</code>, <code>createSecureStore</code>, <code>SecureStoreAdapterOptions</code></p>
+  </article><article class="item" data-search="src/types/secureStore.ts AppSecureStoreAdapterOptions SecureStoreAdapterOptions">
     <h3>src/types/secureStore.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>SecureStoreAdapterOptions</code></p>
+    <p><strong>Exports:</strong> <code>AppSecureStoreAdapterOptions</code>, <code>SecureStoreAdapterOptions</code></p>
   </article>
     </section>
     <section class="panel">
       <h2>Public API</h2>
       
             <section>
+              <h3>src/features/secure-storage/adapters/createAppSecureStore.ts</h3>
+              <article class="item" id="symbol-createappsecurestore" data-search="createAppSecureStore  function src/features/secure-storage/adapters/createAppSecureStore.ts Create the platform-protected app metadata store used before an account scope is known.&#10;&#10;This non-prompting store is exclusively for credential-free app metadata such as an opted-in&#10;account selector. It is neither an authentication assertion nor an app lock, and must never&#10;contain credentials. Its reserved app service namespace cannot overlap any account-scoped&#10;SecureStore service, including when callers use identical arbitrary identifiers. AppSecureStoreAdapterOptions (options: AppSecureStoreAdapterOptions) =&gt; ProtectedStorePort">
+    <h4>createAppSecureStore</h4>
+    
+    <p class="muted">function • <code>src/features/secure-storage/adapters/createAppSecureStore.ts:16:1</code></p>
+    <p>Create the platform-protected app metadata store used before an account scope is known.
+
+This non-prompting store is exclusively for credential-free app metadata such as an opted-in
+account selector. It is neither an authentication assertion nor an app lock, and must never
+contain credentials. Its reserved app service namespace cannot overlap any account-scoped
+SecureStore service, including when callers use identical arbitrary identifiers.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">AppSecureStoreAdapterOptions</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(options: AppSecureStoreAdapterOptions) =&gt; ProtectedStorePort</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>options</code></td>
+                        <td><code>AppSecureStoreAdapterOptions</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>ProtectedStorePort</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
               <h3>src/features/secure-storage/adapters/createSecureStore.ts</h3>
               <article class="item" id="symbol-createsecurestore" data-search="createSecureStore  function src/features/secure-storage/adapters/createSecureStore.ts Create the native protected store that persists small sensitive values in Expo SecureStore.&#10;&#10;Every entry is scoped to the explicit app, account and namespace, and is kept out of&#10;device-to-device backup migration. With `authentication: &#39;required&#39;` the store passes&#10;`requireAuthentication` to Expo SecureStore (SDK 58), whose semantics are platform specific. On&#10;Android every read, write and update is authenticated. On iOS the device authenticates only when&#10;an existing entry is read or updated: the first write of a new entry is not authenticated. A key&#10;invalidated by the platform, for example after a biometric change, reads as missing because&#10;SecureStore does not distinguish it. Where the device cannot authenticate the store declares&#10;`unsupported` and refuses reads and writes as `unavailable` instead of downgrading.&#10;&#10;Removal never prompts for authentication. It still reaches the entry in the identical protected&#10;keychain service when the device can no longer authenticate, for example at logout or account&#10;switch after biometrics were disabled, and it does not weaken any protection parameter. Native&#10;failures are normalized without values or native details, and platform value-size limits surface&#10;as `write_failed`. Web has no SecureStore equivalent and reports `unavailable`.&#10;&#10;The consuming app owns the Expo config plugin and native configuration, including the Face ID&#10;usage description. This adapter provides neither an app lock nor biometric prompt orchestration. SecureStoreAdapterOptions (options: SecureStoreAdapterOptions) =&gt; ProtectedStorePort">
     <h4>createSecureStore</h4>
     
-    <p class="muted">function • <code>src/features/secure-storage/adapters/createSecureStore.ts:35:1</code></p>
+    <p class="muted">function • <code>src/features/secure-storage/adapters/createSecureStore.ts:29:1</code></p>
     <p>Create the native protected store that persists small sensitive values in Expo SecureStore.
 
 Every entry is scoped to the explicit app, account and namespace, and is kept out of
@@ -236,7 +300,34 @@ usage description. This adapter provides neither an app lock nor biometric promp
             </section>
             <section>
               <h3>src/types/secureStore.ts</h3>
-              <article class="item" id="symbol-securestoreadapteroptions" data-search="SecureStoreAdapterOptions  type src/types/secureStore.ts ">
+              <article class="item" id="symbol-appsecurestoreadapteroptions" data-search="AppSecureStoreAdapterOptions  type src/types/secureStore.ts ">
+    <h4>AppSecureStoreAdapterOptions</h4>
+    
+    <p class="muted">type • <code>src/types/secureStore.ts:19:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>appId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>namespace</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-securestoreadapteroptions" data-search="SecureStoreAdapterOptions  type src/types/secureStore.ts ">
     <h4>SecureStoreAdapterOptions</h4>
     
     <p class="muted">type • <code>src/types/secureStore.ts:2:1</code></p>
@@ -297,11 +388,23 @@ usage description. This adapter provides neither an app lock nor biometric promp
   package__ankhorage_store_secure_store[&quot;@ankhorage/store-secure-store&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_store_secure_store --&gt; entrypoint_src_index_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts[&quot;src/features/secure-storage/adapters/createAppSecureStore.ts&quot;]
+  package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_adapters_createAppSecureStore_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_types_secureStore_ts
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts[&quot;src/features/secure-storage/adapters/createProtectedSecureStore.ts&quot;]
+  package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
   module_src_features_secure_storage_adapters_createSecureStore_test_ts[&quot;src/features/secure-storage/adapters/createSecureStore.test.ts&quot;]
   package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_adapters_createSecureStore_test_ts
   module_src_features_secure_storage_adapters_createSecureStore_ts[&quot;src/features/secure-storage/adapters/createSecureStore.ts&quot;]
   package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_adapters_createSecureStore_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
   module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_types_secureStore_ts
+  module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts[&quot;src/features/secure-storage/utils/encodeSecureStoreComponent.ts&quot;]
+  package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_secureStore_ts[&quot;src/types/secureStore.ts&quot;]
   package__ankhorage_store_secure_store -.-&gt; module_src_types_secureStore_ts
@@ -312,11 +415,23 @@ usage description. This adapter provides neither an app lock nor biometric promp
   package__ankhorage_store_secure_store[&quot;@ankhorage/store-secure-store&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_store_secure_store --&gt; entrypoint_src_index_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts[&quot;src/features/secure-storage/adapters/createAppSecureStore.ts&quot;]
+  package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_adapters_createAppSecureStore_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_types_secureStore_ts
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts[&quot;src/features/secure-storage/adapters/createProtectedSecureStore.ts&quot;]
+  package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
   module_src_features_secure_storage_adapters_createSecureStore_test_ts[&quot;src/features/secure-storage/adapters/createSecureStore.test.ts&quot;]
   package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_adapters_createSecureStore_test_ts
   module_src_features_secure_storage_adapters_createSecureStore_ts[&quot;src/features/secure-storage/adapters/createSecureStore.ts&quot;]
   package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_adapters_createSecureStore_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
   module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_types_secureStore_ts
+  module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts[&quot;src/features/secure-storage/utils/encodeSecureStoreComponent.ts&quot;]
+  package__ankhorage_store_secure_store -.-&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_secureStore_ts[&quot;src/types/secureStore.ts&quot;]
   package__ankhorage_store_secure_store -.-&gt; module_src_types_secureStore_ts
@@ -326,19 +441,37 @@ usage description. This adapter provides neither an app lock nor biometric promp
     <h3>Module relationships</h3>
     <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts[&quot;src/features/secure-storage/adapters/createAppSecureStore.ts&quot;]
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts[&quot;src/features/secure-storage/adapters/createProtectedSecureStore.ts&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_test_ts[&quot;src/features/secure-storage/adapters/createSecureStore.test.ts&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_ts[&quot;src/features/secure-storage/adapters/createSecureStore.ts&quot;]
+  module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts[&quot;src/features/secure-storage/utils/encodeSecureStoreComponent.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_secureStore_ts[&quot;src/types/secureStore.ts&quot;]
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_types_secureStore_ts
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
   module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_types_secureStore_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts[&quot;src/features/secure-storage/adapters/createAppSecureStore.ts&quot;]
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts[&quot;src/features/secure-storage/adapters/createProtectedSecureStore.ts&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_test_ts[&quot;src/features/secure-storage/adapters/createSecureStore.test.ts&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_ts[&quot;src/features/secure-storage/adapters/createSecureStore.ts&quot;]
+  module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts[&quot;src/features/secure-storage/utils/encodeSecureStoreComponent.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_secureStore_ts[&quot;src/types/secureStore.ts&quot;]
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; module_src_types_secureStore_ts
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_features_secure_storage_adapters_createProtectedSecureStore_ts
+  module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts
   module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; module_src_types_secureStore_ts
 </pre>
     </details>
@@ -346,10 +479,18 @@ usage description. This adapter provides neither an app lock nor biometric promp
     <h3>Export graph</h3>
     <p class="muted"><code>diagrams/export-graph.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts[&quot;src/features/secure-storage/adapters/createAppSecureStore.ts&quot;]
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts[&quot;src/features/secure-storage/adapters/createProtectedSecureStore.ts&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_test_ts[&quot;src/features/secure-storage/adapters/createSecureStore.test.ts&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_ts[&quot;src/features/secure-storage/adapters/createSecureStore.ts&quot;]
+  module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts[&quot;src/features/secure-storage/utils/encodeSecureStoreComponent.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_secureStore_ts[&quot;src/types/secureStore.ts&quot;]
+  export_AppSecureStoreAdapterOptions[&quot;AppSecureStoreAdapterOptions&quot;]
+  module_src_types_secureStore_ts --&gt; export_AppSecureStoreAdapterOptions
+  export_createAppSecureStore[&quot;createAppSecureStore&quot;]
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; export_createAppSecureStore
+  export_createAppSecureStore -.-&gt; export_AppSecureStoreAdapterOptions
   export_createSecureStore[&quot;createSecureStore&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; export_createSecureStore
   export_createSecureStore -.-&gt; export_SecureStoreAdapterOptions
@@ -359,15 +500,53 @@ usage description. This adapter provides neither an app lock nor biometric promp
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts[&quot;src/features/secure-storage/adapters/createAppSecureStore.ts&quot;]
+  module_src_features_secure_storage_adapters_createProtectedSecureStore_ts[&quot;src/features/secure-storage/adapters/createProtectedSecureStore.ts&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_test_ts[&quot;src/features/secure-storage/adapters/createSecureStore.test.ts&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_ts[&quot;src/features/secure-storage/adapters/createSecureStore.ts&quot;]
+  module_src_features_secure_storage_utils_encodeSecureStoreComponent_ts[&quot;src/features/secure-storage/utils/encodeSecureStoreComponent.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_secureStore_ts[&quot;src/types/secureStore.ts&quot;]
+  export_AppSecureStoreAdapterOptions[&quot;AppSecureStoreAdapterOptions&quot;]
+  module_src_types_secureStore_ts --&gt; export_AppSecureStoreAdapterOptions
+  export_createAppSecureStore[&quot;createAppSecureStore&quot;]
+  module_src_features_secure_storage_adapters_createAppSecureStore_ts --&gt; export_createAppSecureStore
+  export_createAppSecureStore -.-&gt; export_AppSecureStoreAdapterOptions
   export_createSecureStore[&quot;createSecureStore&quot;]
   module_src_features_secure_storage_adapters_createSecureStore_ts --&gt; export_createSecureStore
   export_createSecureStore -.-&gt; export_SecureStoreAdapterOptions
   export_SecureStoreAdapterOptions[&quot;SecureStoreAdapterOptions&quot;]
   module_src_types_secureStore_ts --&gt; export_SecureStoreAdapterOptions
+</pre>
+    </details>
+  </article><article class="item" data-search="createAppSecureStore sequence diagrams/sequences/create-app-secure-store.mmd">
+    <h3>createAppSecureStore sequence</h3>
+    <p class="muted"><code>diagrams/sequences/create-app-secure-store.mmd</code></p>
+    <div class="mermaid">sequenceDiagram
+  participant participant_assertAppIdentity as assertAppIdentity
+  participant participant_canAuthenticate as canAuthenticate
+  participant participant_createAppSecureStore as createAppSecureStore
+  participant participant_createProtectedSecureStore as createProtectedSecureStore
+  participant_createAppSecureStore-&gt;&gt;participant_assertAppIdentity: assertAppIdentity()
+  participant_assertAppIdentity--&gt;&gt;participant_createAppSecureStore: return
+  participant_createAppSecureStore-&gt;&gt;participant_createProtectedSecureStore: createProtectedSecureStore()
+  participant_createProtectedSecureStore-&gt;&gt;participant_canAuthenticate: canAuthenticate()
+  participant_canAuthenticate--&gt;&gt;participant_createProtectedSecureStore: return
+  participant_createProtectedSecureStore--&gt;&gt;participant_createAppSecureStore: return
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>sequenceDiagram
+  participant participant_assertAppIdentity as assertAppIdentity
+  participant participant_canAuthenticate as canAuthenticate
+  participant participant_createAppSecureStore as createAppSecureStore
+  participant participant_createProtectedSecureStore as createProtectedSecureStore
+  participant_createAppSecureStore-&gt;&gt;participant_assertAppIdentity: assertAppIdentity()
+  participant_assertAppIdentity--&gt;&gt;participant_createAppSecureStore: return
+  participant_createAppSecureStore-&gt;&gt;participant_createProtectedSecureStore: createProtectedSecureStore()
+  participant_createProtectedSecureStore-&gt;&gt;participant_canAuthenticate: canAuthenticate()
+  participant_canAuthenticate--&gt;&gt;participant_createProtectedSecureStore: return
+  participant_createProtectedSecureStore--&gt;&gt;participant_createAppSecureStore: return
 </pre>
     </details>
   </article><article class="item" data-search="createSecureStore sequence diagrams/sequences/create-secure-store.mmd">
@@ -376,22 +555,28 @@ usage description. This adapter provides neither an app lock nor biometric promp
     <div class="mermaid">sequenceDiagram
   participant participant_assertIdentity as assertIdentity
   participant participant_canAuthenticate as canAuthenticate
+  participant participant_createProtectedSecureStore as createProtectedSecureStore
   participant participant_createSecureStore as createSecureStore
   participant_createSecureStore-&gt;&gt;participant_assertIdentity: assertIdentity()
   participant_assertIdentity--&gt;&gt;participant_createSecureStore: return
-  participant_createSecureStore-&gt;&gt;participant_canAuthenticate: canAuthenticate()
-  participant_canAuthenticate--&gt;&gt;participant_createSecureStore: return
+  participant_createSecureStore-&gt;&gt;participant_createProtectedSecureStore: createProtectedSecureStore()
+  participant_createProtectedSecureStore-&gt;&gt;participant_canAuthenticate: canAuthenticate()
+  participant_canAuthenticate--&gt;&gt;participant_createProtectedSecureStore: return
+  participant_createProtectedSecureStore--&gt;&gt;participant_createSecureStore: return
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>sequenceDiagram
   participant participant_assertIdentity as assertIdentity
   participant participant_canAuthenticate as canAuthenticate
+  participant participant_createProtectedSecureStore as createProtectedSecureStore
   participant participant_createSecureStore as createSecureStore
   participant_createSecureStore-&gt;&gt;participant_assertIdentity: assertIdentity()
   participant_assertIdentity--&gt;&gt;participant_createSecureStore: return
-  participant_createSecureStore-&gt;&gt;participant_canAuthenticate: canAuthenticate()
-  participant_canAuthenticate--&gt;&gt;participant_createSecureStore: return
+  participant_createSecureStore-&gt;&gt;participant_createProtectedSecureStore: createProtectedSecureStore()
+  participant_createProtectedSecureStore-&gt;&gt;participant_canAuthenticate: canAuthenticate()
+  participant_canAuthenticate--&gt;&gt;participant_createProtectedSecureStore: return
+  participant_createProtectedSecureStore--&gt;&gt;participant_createSecureStore: return
 </pre>
     </details>
   </article>
@@ -402,7 +587,50 @@ usage description. This adapter provides neither an app lock nor biometric promp
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
           </section>
         </section>
-        <section id="view-src-features-secure-storage-adapters-createsecurestore-test-ts" class="view" data-view="src/features/secure-storage/adapters/createSecureStore.test.ts" hidden>
+        <section id="view-src-features-secure-storage-adapters-createappsecurestore-ts" class="view" data-view="src/features/secure-storage/adapters/createAppSecureStore.ts" hidden>
+    <section class="panel">
+      <h2>src/features/secure-storage/adapters/createAppSecureStore.ts</h2>
+      <article class="item" data-search="createAppSecureStore src/features/secure-storage/adapters/createAppSecureStore.ts Create the platform-protected app metadata store used before an account scope is known.&#10;&#10;This non-prompting store is exclusively for credential-free app metadata such as an opted-in&#10;account selector. It is neither an authentication assertion nor an app lock, and must never&#10;contain credentials. Its reserved app service namespace cannot overlap any account-scoped&#10;SecureStore service, including when callers use identical arbitrary identifiers.">
+    <h3>createAppSecureStore</h3>
+    <p class="muted"><code>src/features/secure-storage/adapters/createAppSecureStore.ts:16:1</code></p>
+    <p>Create the platform-protected app metadata store used before an account scope is known.
+
+This non-prompting store is exclusively for credential-free app metadata such as an opted-in
+account selector. It is neither an authentication assertion nor an app lock, and must never
+contain credentials. Its reserved app service namespace cannot overlap any account-scoped
+SecureStore service, including when callers use identical arbitrary identifiers.</p>
+</article><article class="item" data-search="assertAppIdentity src/features/secure-storage/adapters/createAppSecureStore.ts ">
+    <h3>assertAppIdentity</h3>
+    <p class="muted"><code>src/features/secure-storage/adapters/createAppSecureStore.ts:27:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-secure-storage-adapters-createprotectedsecurestore-ts" class="view" data-view="src/features/secure-storage/adapters/createProtectedSecureStore.ts" hidden>
+    <section class="panel">
+      <h2>src/features/secure-storage/adapters/createProtectedSecureStore.ts</h2>
+      <article class="item" data-search="createProtectedSecureStore src/features/secure-storage/adapters/createProtectedSecureStore.ts Create one Expo SecureStore-backed protected store for a pre-composed service namespace.">
+    <h3>createProtectedSecureStore</h3>
+    <p class="muted"><code>src/features/secure-storage/adapters/createProtectedSecureStore.ts:21:1</code></p>
+    <p>Create one Expo SecureStore-backed protected store for a pre-composed service namespace.</p>
+</article><article class="item" data-search="run src/features/secure-storage/adapters/createProtectedSecureStore.ts ">
+    <h3>run</h3>
+    <p class="muted"><code>src/features/secure-storage/adapters/createProtectedSecureStore.ts:36:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="canAuthenticate src/features/secure-storage/adapters/createProtectedSecureStore.ts ">
+    <h3>canAuthenticate</h3>
+    <p class="muted"><code>src/features/secure-storage/adapters/createProtectedSecureStore.ts:76:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="failure src/features/secure-storage/adapters/createProtectedSecureStore.ts ">
+    <h3>failure</h3>
+    <p class="muted"><code>src/features/secure-storage/adapters/createProtectedSecureStore.ts:85:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="describeFailure src/features/secure-storage/adapters/createProtectedSecureStore.ts ">
+    <h3>describeFailure</h3>
+    <p class="muted"><code>src/features/secure-storage/adapters/createProtectedSecureStore.ts:92:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-secure-storage-adapters-createsecurestore-test-ts" class="view" data-view="src/features/secure-storage/adapters/createSecureStore.test.ts" hidden>
     <section class="panel">
       <h2>src/features/secure-storage/adapters/createSecureStore.test.ts</h2>
       <article class="item" data-search="scoped src/features/secure-storage/adapters/createSecureStore.test.ts ">
@@ -420,7 +648,7 @@ usage description. This adapter provides neither an app lock nor biometric promp
       <h2>src/features/secure-storage/adapters/createSecureStore.ts</h2>
       <article class="item" data-search="createSecureStore src/features/secure-storage/adapters/createSecureStore.ts Create the native protected store that persists small sensitive values in Expo SecureStore.&#10;&#10;Every entry is scoped to the explicit app, account and namespace, and is kept out of&#10;device-to-device backup migration. With `authentication: &#39;required&#39;` the store passes&#10;`requireAuthentication` to Expo SecureStore (SDK 58), whose semantics are platform specific. On&#10;Android every read, write and update is authenticated. On iOS the device authenticates only when&#10;an existing entry is read or updated: the first write of a new entry is not authenticated. A key&#10;invalidated by the platform, for example after a biometric change, reads as missing because&#10;SecureStore does not distinguish it. Where the device cannot authenticate the store declares&#10;`unsupported` and refuses reads and writes as `unavailable` instead of downgrading.&#10;&#10;Removal never prompts for authentication. It still reaches the entry in the identical protected&#10;keychain service when the device can no longer authenticate, for example at logout or account&#10;switch after biometrics were disabled, and it does not weaken any protection parameter. Native&#10;failures are normalized without values or native details, and platform value-size limits surface&#10;as `write_failed`. Web has no SecureStore equivalent and reports `unavailable`.&#10;&#10;The consuming app owns the Expo config plugin and native configuration, including the Face ID&#10;usage description. This adapter provides neither an app lock nor biometric prompt orchestration.">
     <h3>createSecureStore</h3>
-    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:35:1</code></p>
+    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:29:1</code></p>
     <p>Create the native protected store that persists small sensitive values in Expo SecureStore.
 
 Every entry is scoped to the explicit app, account and namespace, and is kept out of
@@ -440,30 +668,22 @@ as `write_failed`. Web has no SecureStore equivalent and reports `unavailable`.
 
 The consuming app owns the Expo config plugin and native configuration, including the Face ID
 usage description. This adapter provides neither an app lock nor biometric prompt orchestration.</p>
-</article><article class="item" data-search="run src/features/secure-storage/adapters/createSecureStore.ts ">
-    <h3>run</h3>
-    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:51:9</code></p>
-    <p class="empty">No description available.</p>
 </article><article class="item" data-search="assertIdentity src/features/secure-storage/adapters/createSecureStore.ts ">
     <h3>assertIdentity</h3>
-    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:91:1</code></p>
+    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:47:1</code></p>
     <p class="empty">No description available.</p>
-</article><article class="item" data-search="canAuthenticate src/features/secure-storage/adapters/createSecureStore.ts ">
-    <h3>canAuthenticate</h3>
-    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:98:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="failure src/features/secure-storage/adapters/createSecureStore.ts ">
-    <h3>failure</h3>
-    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:107:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="describeFailure src/features/secure-storage/adapters/createSecureStore.ts ">
-    <h3>describeFailure</h3>
-    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:114:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="encodeComponent src/features/secure-storage/adapters/createSecureStore.ts ">
-    <h3>encodeComponent</h3>
-    <p class="muted"><code>src/features/secure-storage/adapters/createSecureStore.ts:129:1</code></p>
-    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-secure-storage-utils-encodesecurestorecomponent-ts" class="view" data-view="src/features/secure-storage/utils/encodeSecureStoreComponent.ts" hidden>
+    <section class="panel">
+      <h2>src/features/secure-storage/utils/encodeSecureStoreComponent.ts</h2>
+      <article class="item" data-search="encodeSecureStoreComponent src/features/secure-storage/utils/encodeSecureStoreComponent.ts Encode one SecureStore scope or key component into an injective provider-safe form.&#10;&#10;Only letters, digits and `-` pass through. Every other UTF-16 unit becomes `_` plus four hex&#10;digits, so components are injective and `.` can safely separate service components.">
+    <h3>encodeSecureStoreComponent</h3>
+    <p class="muted"><code>src/features/secure-storage/utils/encodeSecureStoreComponent.ts:7:1</code></p>
+    <p>Encode one SecureStore scope or key component into an injective provider-safe form.
+
+Only letters, digits and `-` pass through. Every other UTF-16 unit becomes `_` plus four hex
+digits, so components are injective and `.` can safely separate service components.</p>
 </article>
     </section>
   </section>

@@ -1,5 +1,80 @@
 [
   {
+    "name": "AppSecureStoreAdapterOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/secureStore.ts",
+    "sourceLocation": {
+      "filePath": "src/types/secureStore.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "appId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "namespace",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "createAppSecureStore",
+    "title": null,
+    "description": "Create the platform-protected app metadata store used before an account scope is known.\n\nThis non-prompting store is exclusively for credential-free app metadata such as an opted-in\naccount selector. It is neither an authentication assertion nor an app lock, and must never\ncontain credentials. Its reserved app service namespace cannot overlap any account-scoped\nSecureStore service, including when callers use identical arbitrary identifiers.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+    "sourceLocation": {
+      "filePath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "AppSecureStoreAdapterOptions"
+    ],
+    "signatures": [
+      {
+        "label": "(options: AppSecureStoreAdapterOptions) => ProtectedStorePort",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "AppSecureStoreAdapterOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ProtectedStorePort",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createSecureStore",
     "title": null,
     "description": "Create the native protected store that persists small sensitive values in Expo SecureStore.\n\nEvery entry is scoped to the explicit app, account and namespace, and is kept out of\ndevice-to-device backup migration. With `authentication: 'required'` the store passes\n`requireAuthentication` to Expo SecureStore (SDK 58), whose semantics are platform specific. On\nAndroid every read, write and update is authenticated. On iOS the device authenticates only when\nan existing entry is read or updated: the first write of a new entry is not authenticated. A key\ninvalidated by the platform, for example after a biometric change, reads as missing because\nSecureStore does not distinguish it. Where the device cannot authenticate the store declares\n`unsupported` and refuses reads and writes as `unavailable` instead of downgrading.\n\nRemoval never prompts for authentication. It still reaches the entry in the identical protected\nkeychain service when the device can no longer authenticate, for example at logout or account\nswitch after biometrics were disabled, and it does not weaken any protection parameter. Native\nfailures are normalized without values or native details, and platform value-size limits surface\nas `write_failed`. Web has no SecureStore equivalent and reports `unavailable`.\n\nThe consuming app owns the Expo config plugin and native configuration, including the Face ID\nusage description. This adapter provides neither an app lock nor biometric prompt orchestration.",
@@ -10,7 +85,7 @@
     "modulePath": "src/features/secure-storage/adapters/createSecureStore.ts",
     "sourceLocation": {
       "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-      "line": 35,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [

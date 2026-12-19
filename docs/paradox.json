@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.0",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -77,6 +77,28 @@
   ],
   "modules": [
     {
+      "path": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "src/features/secure-storage/utils/encodeSecureStoreComponent.ts",
+        "src/types/secureStore.ts"
+      ],
+      "exports": [
+        "createAppSecureStore"
+      ]
+    },
+    {
+      "path": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/secure-storage/utils/encodeSecureStoreComponent.ts"
+      ],
+      "exports": [
+        "createProtectedSecureStore"
+      ]
+    },
+    {
       "path": "src/features/secure-storage/adapters/createSecureStore.test.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -86,6 +108,8 @@
       "path": "src/features/secure-storage/adapters/createSecureStore.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "src/features/secure-storage/utils/encodeSecureStoreComponent.ts",
         "src/types/secureStore.ts"
       ],
       "exports": [
@@ -93,10 +117,20 @@
       ]
     },
     {
+      "path": "src/features/secure-storage/utils/encodeSecureStoreComponent.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "encodeSecureStoreComponent"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "AppSecureStoreAdapterOptions",
+        "createAppSecureStore",
         "createSecureStore",
         "SecureStoreAdapterOptions"
       ]
@@ -106,11 +140,87 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "AppSecureStoreAdapterOptions",
         "SecureStoreAdapterOptions"
       ]
     }
   ],
   "exports": [
+    {
+      "name": "AppSecureStoreAdapterOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/secureStore.ts",
+      "sourceLocation": {
+        "filePath": "src/types/secureStore.ts",
+        "line": 19,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "appId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "namespace",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "createAppSecureStore",
+      "title": null,
+      "description": "Create the platform-protected app metadata store used before an account scope is known.\n\nThis non-prompting store is exclusively for credential-free app metadata such as an opted-in\naccount selector. It is neither an authentication assertion nor an app lock, and must never\ncontain credentials. Its reserved app service namespace cannot overlap any account-scoped\nSecureStore service, including when callers use identical arbitrary identifiers.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "AppSecureStoreAdapterOptions"
+      ],
+      "signatures": [
+        {
+          "label": "(options: AppSecureStoreAdapterOptions) => ProtectedStorePort",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "AppSecureStoreAdapterOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ProtectedStorePort",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
     {
       "name": "createSecureStore",
       "title": null,
@@ -122,7 +232,7 @@
       "modulePath": "src/features/secure-storage/adapters/createSecureStore.ts",
       "sourceLocation": {
         "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-        "line": 35,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -211,6 +321,83 @@
   "components": [],
   "sourceFunctions": [
     {
+      "name": "createAppSecureStore",
+      "description": "Create the platform-protected app metadata store used before an account scope is known.\n\nThis non-prompting store is exclusively for credential-free app metadata such as an opted-in\naccount selector. It is neither an authentication assertion nor an app lock, and must never\ncontain credentials. Its reserved app service namespace cannot overlap any account-scoped\nSecureStore service, including when callers use identical arbitrary identifiers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertAppIdentity",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSecureStore",
+      "description": "Create one Expo SecureStore-backed protected store for a pre-composed service namespace.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "run",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "line": 36,
+        "column": 9
+      }
+    },
+    {
+      "name": "canAuthenticate",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "describeFailure",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
       "name": "scoped",
       "description": null,
       "see": [],
@@ -239,19 +426,8 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-        "line": 35,
+        "line": 29,
         "column": 1
-      }
-    },
-    {
-      "name": "run",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-        "line": 51,
-        "column": 9
       }
     },
     {
@@ -261,56 +437,31 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-        "line": 91,
+        "line": 47,
         "column": 1
       }
     },
     {
-      "name": "canAuthenticate",
-      "description": null,
+      "name": "encodeSecureStoreComponent",
+      "description": "Encode one SecureStore scope or key component into an injective provider-safe form.\n\nOnly letters, digits and `-` pass through. Every other UTF-16 unit becomes `_` plus four hex\ndigits, so components are injective and `.` can safely separate service components.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-        "line": 98,
-        "column": 1
-      }
-    },
-    {
-      "name": "failure",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-        "line": 107,
-        "column": 1
-      }
-    },
-    {
-      "name": "describeFailure",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-        "line": 114,
-        "column": 1
-      }
-    },
-    {
-      "name": "encodeComponent",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/secure-storage/adapters/createSecureStore.ts",
-        "line": 129,
+        "filePath": "src/features/secure-storage/utils/encodeSecureStoreComponent.ts",
+        "line": 7,
         "column": 1
       }
     }
   ],
   "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createAppSecureStore",
+      "sourcePath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+      "symbolName": "createAppSecureStore",
+      "description": "Create the platform-protected app metadata store used before an account scope is known.\n\nThis non-prompting store is exclusively for credential-free app metadata such as an opted-in\naccount selector. It is neither an authentication assertion nor an app lock, and must never\ncontain credentials. Its reserved app service namespace cannot overlap any account-scoped\nSecureStore service, including when callers use identical arbitrary identifiers.",
+      "isReadme": false
+    },
     {
       "kind": "export",
       "name": "createSecureStore",
@@ -324,6 +475,11 @@
     "imports": [
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/secure-storage/adapters/createSecureStore.ts",
         "sourcePath": "src/index.ts"
       },
@@ -333,12 +489,102 @@
         "sourcePath": "src/index.ts"
       },
       {
+        "fromPath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+        "toPath": "src/types/secureStore.ts",
+        "sourcePath": "src/features/secure-storage/adapters/createAppSecureStore.ts"
+      },
+      {
+        "fromPath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+        "toPath": "src/features/secure-storage/utils/encodeSecureStoreComponent.ts",
+        "sourcePath": "src/features/secure-storage/adapters/createAppSecureStore.ts"
+      },
+      {
+        "fromPath": "src/features/secure-storage/adapters/createAppSecureStore.ts",
+        "toPath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "sourcePath": "src/features/secure-storage/adapters/createAppSecureStore.ts"
+      },
+      {
+        "fromPath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
+        "toPath": "src/features/secure-storage/utils/encodeSecureStoreComponent.ts",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
+      {
         "fromPath": "src/features/secure-storage/adapters/createSecureStore.ts",
         "toPath": "src/types/secureStore.ts",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromPath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "toPath": "src/features/secure-storage/utils/encodeSecureStoreComponent.ts",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
+      },
+      {
+        "fromPath": "src/features/secure-storage/adapters/createSecureStore.ts",
+        "toPath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts",
         "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
       }
     ],
     "calls": [
+      {
+        "fromSymbol": "createAppSecureStore",
+        "toSymbol": "assertAppIdentity",
+        "callExpression": "assertAppIdentity",
+        "sourcePath": "src/features/secure-storage/adapters/createAppSecureStore.ts"
+      },
+      {
+        "fromSymbol": "createAppSecureStore",
+        "toSymbol": "createProtectedSecureStore",
+        "callExpression": "createProtectedSecureStore",
+        "sourcePath": "src/features/secure-storage/adapters/createAppSecureStore.ts"
+      },
+      {
+        "fromSymbol": "createProtectedSecureStore",
+        "toSymbol": "canAuthenticate",
+        "callExpression": "canAuthenticate",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "action",
+        "callExpression": "action",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "encodeSecureStoreComponent",
+        "callExpression": "encodeSecureStoreComponent",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "describeFailure",
+        "callExpression": "describeFailure",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
+      {
+        "fromSymbol": "read",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
+      {
+        "fromSymbol": "remove",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
+      {
+        "fromSymbol": "write",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/secure-storage/adapters/createProtectedSecureStore.ts"
+      },
       {
         "fromSymbol": "deleteItemAsync",
         "toSymbol": "guard",
@@ -400,6 +646,12 @@
         "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
       },
       {
+        "fromSymbol": "src/features/secure-storage/adapters/createSecureStore.test.ts",
+        "toSymbol": "createAppSecureStore",
+        "callExpression": "createAppSecureStore",
+        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.test.ts"
+      },
+      {
         "fromSymbol": "createSecureStore",
         "toSymbol": "assertIdentity",
         "callExpression": "assertIdentity",
@@ -407,54 +659,22 @@
       },
       {
         "fromSymbol": "createSecureStore",
-        "toSymbol": "canAuthenticate",
-        "callExpression": "canAuthenticate",
-        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
-      },
-      {
-        "fromSymbol": "run",
-        "toSymbol": "failure",
-        "callExpression": "failure",
-        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
-      },
-      {
-        "fromSymbol": "run",
-        "toSymbol": "action",
-        "callExpression": "action",
-        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
-      },
-      {
-        "fromSymbol": "run",
-        "toSymbol": "encodeComponent",
-        "callExpression": "encodeComponent",
-        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
-      },
-      {
-        "fromSymbol": "run",
-        "toSymbol": "describeFailure",
-        "callExpression": "describeFailure",
-        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
-      },
-      {
-        "fromSymbol": "read",
-        "toSymbol": "run",
-        "callExpression": "run",
-        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
-      },
-      {
-        "fromSymbol": "remove",
-        "toSymbol": "run",
-        "callExpression": "run",
-        "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
-      },
-      {
-        "fromSymbol": "write",
-        "toSymbol": "run",
-        "callExpression": "run",
+        "toSymbol": "createProtectedSecureStore",
+        "callExpression": "createProtectedSecureStore",
         "sourcePath": "src/features/secure-storage/adapters/createSecureStore.ts"
       }
     ],
     "typeReferences": [
+      {
+        "fromSymbol": "createAppSecureStore",
+        "toType": "AppSecureStoreAdapterOptions",
+        "sourcePath": "src/features/secure-storage/adapters/createAppSecureStore.ts"
+      },
+      {
+        "fromSymbol": "createAppSecureStore",
+        "toType": "ProtectedStorePort",
+        "sourcePath": "src/features/secure-storage/adapters/createAppSecureStore.ts"
+      },
       {
         "fromSymbol": "createSecureStore",
         "toType": "ProtectedStorePort",

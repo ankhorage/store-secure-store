@@ -3,7 +3,7 @@
 
 # @ankhorage/store-secure-store
 
-![license: MIT](./docs/badges/license.svg) ![npm: v0.1.0](./docs/badges/npm.svg) ![runtime: bun](./docs/badges/runtime.svg) ![typescript: strict](./docs/badges/typescript.svg) ![eslint: configured](./docs/badges/eslint.svg) ![prettier: configured](./docs/badges/prettier.svg) ![build: checked](./docs/badges/build.svg) ![tests: configured](./docs/badges/tests.svg) ![paradox: canonical](./docs/badges/docs.svg)
+![license: MIT](./docs/badges/license.svg) ![npm: v0.2.0](./docs/badges/npm.svg) ![runtime: bun](./docs/badges/runtime.svg) ![typescript: strict](./docs/badges/typescript.svg) ![eslint: configured](./docs/badges/eslint.svg) ![prettier: configured](./docs/badges/prettier.svg) ![build: checked](./docs/badges/build.svg) ![tests: configured](./docs/badges/tests.svg) ![paradox: canonical](./docs/badges/docs.svg)
 
 Expo SecureStore adapter for the Ankhorage protected local store port.
 
@@ -16,6 +16,7 @@ Open `docs/index.html` locally in your browser to browse the complete documentat
 ## Contributors
 
 <a href="https://github.com/artiphishle"><img src="https://avatars.githubusercontent.com/u/137318798?s=64" width="40" height="40" alt="artiphishle" /></a>
+<a href="https://github.com/ankhorage-renovate-sync%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/323340348?s=64" width="40" height="40" alt="ankhorage-renovate-sync%5Bbot%5D" /></a>
 
 ## Donation
 

@@ -1,5 +1,11 @@
 # @ankhorage/store-secure-store
 
+## 0.2.0
+
+### Minor Changes
+
+- 40709a0: Add an explicit app-scoped platform-protected store for credential-free bootstrap metadata.
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,10 +1,42 @@
 # Public API
 
+## AppSecureStoreAdapterOptions
+
+Kind: `type`
+Module: `src/types/secureStore.ts`
+Source: `src/types/secureStore.ts:19:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| appId | property | `string` | yes |  |
+| namespace | property | `string` | yes |  |
+
+## createAppSecureStore
+
+Kind: `function`
+Module: `src/features/secure-storage/adapters/createAppSecureStore.ts`
+Source: `src/features/secure-storage/adapters/createAppSecureStore.ts:16:1`
+
+Create the platform-protected app metadata store used before an account scope is known.
+
+This non-prompting store is exclusively for credential-free app metadata such as an opted-in
+account selector. It is neither an authentication assertion nor an app lock, and must never
+contain credentials. Its reserved app service namespace cannot overlap any account-scoped
+SecureStore service, including when callers use identical arbitrary identifiers.
+
+### Signatures
+
+- `(options: AppSecureStoreAdapterOptions) => ProtectedStorePort`
+  - options: `AppSecureStoreAdapterOptions`
+  - returns: `ProtectedStorePort`
+
 ## createSecureStore
 
 Kind: `function`
 Module: `src/features/secure-storage/adapters/createSecureStore.ts`
-Source: `src/features/secure-storage/adapters/createSecureStore.ts:35:1`
+Source: `src/features/secure-storage/adapters/createSecureStore.ts:29:1`
 
 Create the native protected store that persists small sensitive values in Expo SecureStore.
 

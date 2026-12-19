@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/store-secure-store",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Native protected local persistence adapter for Ankhorage applications backed by Expo SecureStore.",
   "keywords": [
     "ankhorage",
